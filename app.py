@@ -11,6 +11,9 @@ CHART_HEIGHT = 520
 CHART_MARGIN = dict(l=40, r=60, t=10, b=40)
 CHART_TITLE_Y = 0.96
 
+# Preserve the previous iframe behavior (no internal scrollbars).
+EMBED_NO_SCROLL = "<style>html, body { overflow: hidden !important; }</style>"
+
 # ===== ページ全体をブラックに =====
 st.markdown("""
 <style>
@@ -313,7 +316,7 @@ def build_chart(
 
 # ===== Spotify Podcast Embed =====
 st.iframe(
-    """
+    EMBED_NO_SCROLL + """
     <iframe
       style="border-radius:12px"
       src="https://open.spotify.com/embed/show/23KfzDdn2LBuF9tfj2NIsZ?utm_source=generator&theme=0"
@@ -422,7 +425,7 @@ except Exception as e:
 
 
 # ===== Ticker Tape =====
-st.iframe("""
+st.iframe(EMBED_NO_SCROLL + """
 <div class="tradingview-widget-container">
   <div class="tradingview-widget-container__widget"></div>
   <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
@@ -604,7 +607,7 @@ ASSETS = {
 
 def tv_chart(symbol: str, height: int = 420):
     st.iframe(
-        f"""
+        EMBED_NO_SCROLL + f"""
         <div class="tradingview-widget-container">
           <div class="tradingview-widget-container__widget"></div>
           <script type="text/javascript"
@@ -641,7 +644,7 @@ st.markdown("<div style='height:22px'></div>", unsafe_allow_html=True)
 st.markdown("### News", unsafe_allow_html=True)
 
 st.iframe(
-"""
+EMBED_NO_SCROLL + """
 <div class="tradingview-widget-container">
   <div class="tradingview-widget-container__widget"></div>
   <script type="text/javascript"
