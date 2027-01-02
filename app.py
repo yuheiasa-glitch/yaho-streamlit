@@ -1,7 +1,6 @@
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
-import streamlit.components.v1 as components
 import requests
 import html
 
@@ -313,7 +312,7 @@ def build_chart(
 
 
 # ===== Spotify Podcast Embed =====
-components.html(
+st.iframe(
     """
     <iframe
       style="border-radius:12px"
@@ -423,7 +422,7 @@ except Exception as e:
 
 
 # ===== Ticker Tape =====
-components.html("""
+st.iframe("""
 <div class="tradingview-widget-container">
   <div class="tradingview-widget-container__widget"></div>
   <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
@@ -527,7 +526,7 @@ fig_jp = add_crash_events(
     events_csv_path="events.csv"
 )
 
-st.plotly_chart(fig_jp, use_container_width=True)
+st.plotly_chart(fig_jp, width="stretch")
 # Show the actual JP data date loaded by the running Streamlit server.
 st.caption(f"JP最新データ：{df_jp[date_col_jp].max():%Y/%m/%d}")
 
@@ -558,7 +557,7 @@ fig_us = add_crash_events(
     events_csv_path="events.csv"
 )
 
-st.plotly_chart(fig_us, use_container_width=True)
+st.plotly_chart(fig_us, width="stretch")
 
 # ===== XAU Chart =====
 st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
@@ -588,7 +587,7 @@ fig_xau = add_crash_events(
     events_csv_path="events.csv"
 )
 
-st.plotly_chart(fig_xau, use_container_width=True)
+st.plotly_chart(fig_xau, width="stretch")
 
 
 # ===== Assets (TradingView) =====
@@ -604,7 +603,7 @@ ASSETS = {
 }
 
 def tv_chart(symbol: str, height: int = 420):
-    components.html(
+    st.iframe(
         f"""
         <div class="tradingview-widget-container">
           <div class="tradingview-widget-container__widget"></div>
@@ -641,7 +640,7 @@ for tab, (name, symbol) in zip(tabs, ASSETS.items()):
 st.markdown("<div style='height:22px'></div>", unsafe_allow_html=True)
 st.markdown("### News", unsafe_allow_html=True)
 
-components.html(
+st.iframe(
 """
 <div class="tradingview-widget-container">
   <div class="tradingview-widget-container__widget"></div>
